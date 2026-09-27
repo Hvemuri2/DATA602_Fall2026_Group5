@@ -13,8 +13,7 @@ One row represents one CVE (Common Vulnerabilities and Exposures) vulnerability.
 ## Current Status
 Project Proposal and Pilot Plan
 
-### Initial Dataset Schema
-
+## Initial Dataset Schema
 | Field               | Data Type | Description                                      |
 |---------------------|-----------|--------------------------------------------------|
 | cve_id              | String    | Unique CVE identifier                            |
