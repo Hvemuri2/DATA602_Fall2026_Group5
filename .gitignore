@@ -1,6 +1,23 @@
+# Python bytecode
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Local virtual environments
 .venv/
 venv/
+
+# Local credentials and environment settings
 .env
+.env.*
+!.env.example
+
+# Jupyter temporary files
 .ipynb_checkpoints/
+
+# Downloaded raw data: retain the folder placeholder
+/data/raw/*
+!/data/raw/.gitkeep
+
+# Generated processed data: retain the folder placeholder
+/data/processed/*
+!/data/processed/.gitkeep
