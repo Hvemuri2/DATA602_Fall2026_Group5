@@ -78,3 +78,7 @@ Use a separate clone to preserve the frozen pilot. From the repository root, run
 An NVD API key is optional. Collection works without one and spaces requests to respect rate limits.
 
 Live sources change, so fresh collection may produce different results. Use the frozen revision above to reproduce the existing analysis.
+
+## AI Usage Disclosure
+
+AI was used to make changes to README files, generate metadata for README files, and suggest naming conventions across documentation. It was also used to generate larger scripts, including download, upload, and testing scripts, to help ensure pipeline reliability. Additionally, AI helped generate templates for collection and merging scripts, correct mistakes, and debug individual scripts. It was occasionally used for line-by-line code completion suggestions and as a reference for syntax.
