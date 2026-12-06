@@ -1,10 +1,73 @@
 # DATA602 Group 5 — Collection and Analysis Pipeline
 
-This repository contains the collection, merging, validation, dataset-transfer, and pilot-analysis code for our software vulnerability project.
+This repository contains the collection, validation, transfer, and analysis code for our final software vulnerability dataset and its frozen pilot.
 
 See the [Hugging Face dataset card](https://huggingface.co/datasets/data602-group5-umd/software-vulnerabilities) for the dataset description, field definitions, sampling method, and limitations.
 
-## Pipeline
+## Final dataset
+
+This project combines National Vulnerability Database (NVD) records
+published in 2025 with the Cybersecurity and Infrastructure Security
+Agency's Known Exploited Vulnerabilities (KEV) catalog. Both sources were
+saved on October 23, 2026. The dataset supports descriptive comparisons
+of severity, affected products, and remediation information.
+
+The primary CSV contains **5,000 unique CVEs across 18 columns**. We kept
+all 197 eligible KEV-listed CVEs and sampled 4,803 eligible CVEs outside
+KEV without replacement using seed 602. The linked product table contains
+**8,542 rows**. The final data bundle contains **35 data files totaling
+213.09 MiB**.
+
+- [Pinned private Hugging Face release](https://huggingface.co/datasets/data602-group5-umd/software-vulnerabilities/tree/caa9c885c8742a82fd29e316c148b93ba282e6de)
+- [Final sampling design and field definitions](data/metadata/final_schema.md)
+- [Final analysis notebook](scripts/final_analysis.ipynb)
+
+### Restore and verify the final dataset
+
+Use a clean GitHub checkout, **Python 3.13.16**, and an account with read
+access to the private Hugging Face dataset. From the repository root in
+PowerShell, run:
+
+```powershell
+py -3.13 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt -r requirements-analysis.txt
+& .\.venv\Scripts\hf.exe auth login
+& .\.venv\Scripts\python.exe -B .\scripts\transfer_final_hf.py download --revision caa9c885c8742a82fd29e316c148b93ba282e6de
+& .\.venv\Scripts\python.exe -B .\scripts\build_final.py --verify
+& .\.venv\Scripts\python.exe -B .\scripts\build_final_products.py --verify
+```
+
+The download checks file sizes and SHA-256 hashes. Both verification
+commands rebuild the outputs from the saved sources and compare them byte
+for byte with the downloaded copies. Run the build commands without
+`--verify` to write the rebuilt outputs to disk.
+
+### Reproduce the final figures
+
+Open `scripts/final_analysis.ipynb` in VS Code, select the checkout's
+`.venv` kernel, and choose **Restart Kernel and Run All**. The notebook
+writes the severity, product coverage, and top-vendor figures to `figures/final/`.
+
+### Interpretation
+
+Use within-group percentages because the overall KEV share reflects how
+the sample was drawn. Exploitation status may be unknown for CVEs absent
+from the saved KEV catalog. Product coverage varies with NVD status,
+and a reference tagged as a patch requires separate evidence to confirm
+patch availability.
+
+### Sources
+
+- [NVD Vulnerabilities API](https://nvd.nist.gov/developers/vulnerabilities)
+- [NVD vulnerability status definitions](https://nvd.nist.gov/vuln/vulnerability-status)
+- [NVD reference-tag documentation](https://nvd.nist.gov/general/FAQ-Sections/CVE-FAQs)
+- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [FIRST CVSS specifications](https://www.first.org/cvss/)
+- [Official CVE List](https://github.com/CVEProject/cvelistV5)
+
+This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+## Pilot pipeline
 
 | Component                                | Purpose                                                                   |
 | ---------------------------------------- | ------------------------------------------------------------------------- |
@@ -75,10 +138,10 @@ Use a separate clone to preserve the frozen pilot. From the repository root, run
 .\.venv\Scripts\python.exe scripts/validate_pilot.py
 ```
 
-An NVD API key is optional. Collection works without one and spaces requests to respect rate limits.
+An NVD API key is optional. Collection works without one.
 
 Live sources change, so fresh collection may produce different results. Use the frozen revision above to reproduce the existing analysis.
 
 ## AI Usage Disclosure
 
-AI was used to make changes to README files, generate metadata for README files, and suggest naming conventions across documentation. It was also used to generate larger scripts, including download, upload, and testing scripts, to help ensure pipeline reliability. Additionally, AI helped generate templates for collection and merging scripts, correct mistakes, and debug individual scripts. It was occasionally used for line-by-line code completion suggestions and as a reference for syntax.
+AI was used to make changes to README files, and suggest naming conventions across documentation. It was also used to generate larger scripts, including download, upload, and testing scripts, to help ensure pipeline reliability. Additionally, AI helped generate templates for collection and merging scripts, correct mistakes, and debug individual scripts. It was occasionally used for line-by-line code completion suggestions and as a reference for syntax.
